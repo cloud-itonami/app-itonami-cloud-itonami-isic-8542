@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8542
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.culturaleducationisic8542.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8542")
+  (:iri-base "https://itonami.cloud/ns/cultural-education-isic-8542#")
+
+  (class :cultural-education-isic-8542/StudentIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cultural-education-isic-8542/DomainGovernedArtifact])
+    (:primary-key :cultural-education-isic-8542/entityId)
+    (:required [:cultural-education-isic-8542/entityId :cultural-education-isic-8542/enrollmentDate :cultural-education-isic-8542/programTrack :cultural-education-isic-8542/jurisdictionCode :cultural-education-isic-8542/isMinor :cultural-education-isic-8542/attendanceScore])
+    (:invariant "A StudentIntakeRecord cannot transition to assessment unless its jurisdictionCode matches an active JurisdictionProfile.")
+    (:meaning "Enforces that every student intake record is validated against the jurisdiction profile before proceeding to regulatory assessment."))
+
+  (class :cultural-education-isic-8542/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:cultural-education-isic-8542/DomainGovernedArtifact])
+    (:primary-key :cultural-education-isic-8542/entityId)
+    (:required [:cultural-education-isic-8542/entityId :cultural-education-isic-8542/assessmentDate :cultural-education-isic-8542/jurisdictionCode :cultural-education-isic-8542/complianceStatus :cultural-education-isic-8542/riskScore :cultural-education-isic-8542/requiresPermit])
+    (:invariant "ChildPerformerPermit.screeningPassed and guardianConsentObtained must both be true at issuance time.")
+    (:meaning "Guarantees that no child-performer permit is issued without completed screening and guardian consent."))
+
+  (class :cultural-education-isic-8542/ChildPerformerPermit
+    (:extends [:kotoba/Resource])
+    (:implements [:cultural-education-isic-8542/DomainGovernedArtifact])
+    (:primary-key :cultural-education-isic-8542/entityId)
+    (:required [:cultural-education-isic-8542/entityId :cultural-education-isic-8542/issuedDate :cultural-education-isic-8542/expiryDate :cultural-education-isic-8542/permitLevel :cultural-education-isic-8542/screeningPassed :cultural-education-isic-8542/guardianConsentObtained])
+    (:invariant "CertificationRecord.isFinalized can only be set to true when auditLedgerHash is non-empty and completionPercentage equals 100.0.")
+    (:meaning "Prevents finalization of certification records that lack a valid audit ledger hash or have incomplete program requirements."))
+
+  (class :cultural-education-isic-8542/CertificationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cultural-education-isic-8542/DomainGovernedArtifact])
+    (:primary-key :cultural-education-isic-8542/entityId)
+    (:required [:cultural-education-isic-8542/entityId :cultural-education-isic-8542/certificationDate :cultural-education-isic-8542/certificationLevel :cultural-education-isic-8542/completionPercentage :cultural-education-isic-8542/auditLedgerHash :cultural-education-isic-8542/isFinalized])
+    (:invariant "AuditLedgerEntry.payloadHash must remain constant for the lifetime of the entry; no update action may alter it.")
+    (:meaning "Ensures that once an audit ledger entry is written, it cannot be modified or deleted."))
+
+  (class :cultural-education-isic-8542/JurisdictionProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:cultural-education-isic-8542/DomainGovernedArtifact])
+    (:primary-key :cultural-education-isic-8542/entityId)
+    (:required [:cultural-education-isic-8542/entityId :cultural-education-isic-8542/jurisdictionCode :cultural-education-isic-8542/jurisdictionName :cultural-education-isic-8542/minAgeForPerformance :cultural-education-isic-8542/permitMandatory :cultural-education-isic-8542/lastUpdated])
+    (:invariant "Every RegulatoryAssessment.jurisdictionCode must resolve to an existing, active JurisdictionProfile.entityId.")
+    (:meaning "Maintains referential integrity between jurisdiction profiles and all dependent regulatory assessments and permits."))
+
+  (class :cultural-education-isic-8542/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cultural-education-isic-8542/DomainGovernedArtifact])
+    (:primary-key :cultural-education-isic-8542/entityId)
+    (:required [:cultural-education-isic-8542/entityId :cultural-education-isic-8542/eventTimestamp :cultural-education-isic-8542/eventType :cultural-education-isic-8542/actorIdentity :cultural-education-isic-8542/payloadHash :cultural-education-isic-8542/isVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable audit trail entry recording a governance or operational event."))
+
+  (relation :cultural-education-isic-8542/studentEnrolledInAssessment
+    (:from :cultural-education-isic-8542/StudentIntakeRecord)
+    (:to :cultural-education-isic-8542/RegulatoryAssessment)
+    (:foreign-key :cultural-education-isic-8542/entityId))
+
+  (relation :cultural-education-isic-8542/assessmentTriggersPermit
+    (:from :cultural-education-isic-8542/RegulatoryAssessment)
+    (:to :cultural-education-isic-8542/ChildPerformerPermit)
+    (:foreign-key :cultural-education-isic-8542/entityId))
+
+  (relation :cultural-education-isic-8542/permitSupportsCertification
+    (:from :cultural-education-isic-8542/ChildPerformerPermit)
+    (:to :cultural-education-isic-8542/CertificationRecord)
+    (:foreign-key :cultural-education-isic-8542/entityId))
+
+  (relation :cultural-education-isic-8542/jurisdictionGovernsAssessment
+    (:from :cultural-education-isic-8542/JurisdictionProfile)
+    (:to :cultural-education-isic-8542/RegulatoryAssessment)
+    (:foreign-key :cultural-education-isic-8542/entityId))
+
+  (relation :cultural-education-isic-8542/certificationLoggedInAudit
+    (:from :cultural-education-isic-8542/CertificationRecord)
+    (:to :cultural-education-isic-8542/AuditLedgerEntry)
+    (:foreign-key :cultural-education-isic-8542/entityId))
+
+  (action :cultural-education-isic-8542/register-student-intake
+    (:target :cultural-education-isic-8542/StudentIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new student intake record with enrollment date, program track, and jurisdiction assignment."))
+
+  (action :cultural-education-isic-8542/conduct-regulatory-assessment
+    (:target :cultural-education-isic-8542/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records a per-jurisdiction regulatory assessment for a student or program."))
+
+  (action :cultural-education-isic-8542/issue-child-performer-permit
+    (:target :cultural-education-isic-8542/ChildPerformerPermit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a child-performer permit after successful screening and guardian consent verification."))
+
+  (action :cultural-education-isic-8542/finalize-certification
+    (:target :cultural-education-isic-8542/CertificationRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalizes a student certification record, computing completion percentage and writing the audit ledger hash."))
+
+  (action :cultural-education-isic-8542/update-jurisdiction-profile
+    (:target :cultural-education-isic-8542/JurisdictionProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates regulatory parameters for a jurisdiction including age thresholds and permit requirements."))
+
+  (action :cultural-education-isic-8542/append-audit-ledger-entry
+    (:target :cultural-education-isic-8542/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable, hash-verified entry to the audit ledger for governance traceability."))
+
+)
