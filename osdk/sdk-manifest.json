@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-854-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8542",
+  "ontologySha256": "bb73aa9c5312e69e110e736f4c2a4d59511621a63ae77f3b0702f0bb178058f6",
+  "ontologyMetadataSha256": "749c8bc9fb6e593fa887c2984e1172932d0c4bd21db15ade8fe9b789176b8316",
+  "sdkTreeSha256": "8542192e5f6c09966ec1ab57649bed158feff8a1c7f894836cf2957cc2235238",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "90c04c14872f3fdacd874b49e6c0253bc9f0db690ec7f8a4e51915a260c846c9"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "33277ddaf09ce87c8b3be6e482c3ed6c052be674fb0e18414114acba83ae561b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "298c71d6a25359acb7b719338cd8b0bfab8594e8196aec0b6efcf5dce79b8d6e"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "325f087f50871070dd47764de9712ee3c327d481d1373712577c46c98b7931a7"
+    },
+    {
+      "path": "sdk/ontology/actions/conductRegulatoryAssessment.ts",
+      "sha256": "331163419399806ce317f369dd1f4125d4d4f4783ea87a79461c3a442578c7c0"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeCertification.ts",
+      "sha256": "057c38f5987f8eb637adac73045e3f9a2edfb08039cb646b23b6159f88326a46"
+    },
+    {
+      "path": "sdk/ontology/actions/issueChildPerformerPermit.ts",
+      "sha256": "6886107043a021da6f26b013b98acbddbb7c541882d66ab8d6e2640f8673267e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerStudentIntake.ts",
+      "sha256": "0c85a9193ff53e03b4e27f5a64cc4ae93c33a6ba014c56a58f0fc457c1aefbdc"
+    },
+    {
+      "path": "sdk/ontology/actions/updateJurisdictionProfile.ts",
+      "sha256": "b61a23870990e3200bef325cf55f1a833b918da7168123784baf36d72316536d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "16161e26337e3bf3652de21d55916e9dea6263d815ff516c6e1c3c50d254824b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "abf3c0ed7b2ffa0478f111c5d15da4fa681b7bb6597b5d804f449f0f5ebb359a"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "1c7d90fa1e5410f82bbf89e088f45870f7fb6ceb23f56ba883877d3176c73ad0"
+    },
+    {
+      "path": "sdk/ontology/objects/CertificationRecord.ts",
+      "sha256": "82e8d064b4cced78ecca01314712a6537ae678f2f0ae56a0df261f2d450ec149"
+    },
+    {
+      "path": "sdk/ontology/objects/ChildPerformerPermit.ts",
+      "sha256": "d9a39c50ae8c2139971cb01ceaed4e163698583a285dfc5519ad3039d4aa2220"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionProfile.ts",
+      "sha256": "6395a0bfda66f07df55c4818a534e292975f81498a5d8d336101529d6e952a74"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "8e46cc087cf61b49b7b178a032286f3bf7f2f67f75a9a6cfd17a854e7a878e99"
+    },
+    {
+      "path": "sdk/ontology/objects/StudentIntakeRecord.ts",
+      "sha256": "2f6f7dde0becde3d9463010f9cc88f024944f34cb6bb7f8e07da87f43e8d2d7d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
