@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
+import type { Isic8542ConceptNode } from './Isic8542ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace JurisdictionProfile {
+export namespace Isic8542CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'jurisdictionCode'
-    | 'jurisdictionName'
-    | 'lastUpdated'
-    | 'minAgeForPerformance'
-    | 'permitMandatory'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly regulatoryAssessments: RegulatoryAssessment.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic8542ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace JurisdictionProfile {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace JurisdictionProfile {
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionCode'
+     *   display name: 'MappingRelation'
      */
-    readonly jurisdictionCode: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JurisdictionName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly jurisdictionName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinAgeForPerformance'
+     *   display name: 'TargetConceptCode'
      */
-    readonly minAgeForPerformance: $PropType['integer'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PermitMandatory'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly permitMandatory: $PropType['boolean'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace JurisdictionProfile {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<JurisdictionProfile, JurisdictionProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8542CrosswalkEdge, Isic8542CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JurisdictionProfile.Props = keyof JurisdictionProfile.Props,
-  > = $Osdk.Instance<JurisdictionProfile, OPTIONS, K>;
+    K extends keyof Isic8542CrosswalkEdge.Props = keyof Isic8542CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic8542CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof JurisdictionProfile.Props = keyof JurisdictionProfile.Props,
+    K extends keyof Isic8542CrosswalkEdge.Props = keyof Isic8542CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface JurisdictionProfile extends $ObjectTypeDefinition {
+export interface Isic8542CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'JurisdictionProfile';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8542CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: JurisdictionProfile.ObjectSet;
-    props: JurisdictionProfile.Props;
-    linksType: JurisdictionProfile.Links;
-    strictProps: JurisdictionProfile.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'JurisdictionProfile';
-    description: 'A jurisdictional profile containing regulatory rules and requirements for cultural-education operations.';
-    displayName: 'Jurisdiction Profile';
+    objectSet: Isic8542CrosswalkEdge.ObjectSet;
+    props: Isic8542CrosswalkEdge.Props;
+    linksType: Isic8542CrosswalkEdge.Links;
+    strictProps: Isic8542CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic8542CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-8542 concepts to external registries.';
+    displayName: 'ISIC-8542 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      regulatoryAssessments: $ObjectMetadata.Link<RegulatoryAssessment, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic8542ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionCode'
+       *   display name: 'MappingRelation'
        */
-      jurisdictionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JurisdictionName'
+       *   display name: 'OntologyVerificationState'
        */
-      jurisdictionName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinAgeForPerformance'
+       *   display name: 'TargetConceptCode'
        */
-      minAgeForPerformance: $PropertyDef<'integer', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PermitMandatory'
+       *   display name: 'TargetSchemeCode'
        */
-      permitMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface JurisdictionProfile extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.JurisdictionProfile';
+    rid: 'ri.Isic8542CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const JurisdictionProfile = {
+export const Isic8542CrosswalkEdge = {
   type: 'object',
-  apiName: 'JurisdictionProfile',
+  apiName: 'Isic8542CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.JurisdictionProfile',
+    rid: 'ri.Isic8542CrosswalkEdge',
   },
-} satisfies JurisdictionProfile & { internalDoNotUseMetadata: { rid: string } } as JurisdictionProfile;
+} satisfies Isic8542CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic8542CrosswalkEdge;
